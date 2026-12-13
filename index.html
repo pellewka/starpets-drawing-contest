@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StarPets · Holiday Drawing Contest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap">
+<link rel="stylesheet" href="app/fonts.css">
+<link rel="stylesheet" href="app/contest.css">
+</head>
+<body>
+<div id="canvas">
+  <div id="snow" aria-hidden="true"></div>
+
+  <header id="head" class="paper snowy">
+    <img class="logo" src="landing_assets/starpets_logo.svg" alt="StarPets">
+    <span class="sep" aria-hidden="true"></span>
+    <h1><span class="hl">Holiday</span> Drawing Contest</h1>
+  </header>
+
+  <main>
+    <section id="sIntro" class="scr on" aria-label="Welcome">
+      <div id="introbox" class="paper snowy">
+        <div class="hi">Hey everyone!</div>
+        <h2>Holiday Drawing Contest Results</h2>
+        <div class="call">Rate the drawings with us, type in chat:</div>
+        <div class="mk candy" id="introCmd">!vote 5 10</div>
+        <div class="steps">
+          <div class="step"><span class="dot">1</span><b id="stepCmd">!vote</b>the command</div>
+          <div class="step"><span class="dot">2</span><b>5</b>drawing number</div>
+          <div class="step"><span class="dot">3</span><b>10</b>your score, 1 to 10</div>
+        </div>
+        <div class="go">Only your first vote for each drawing counts · at the end we reveal the judge's picks and the chat's favorites</div>
+        <img class="peek lf" src="landing_assets/pet_peppermint_penguin.webp" alt="">
+        <img class="peek rt" src="landing_assets/pet_snow_owl.webp" alt="">
+      </div>
+    </section>
+
+    <section id="sJudge" class="scr" aria-label="Judging">
+      <div id="card" class="paper snowy">
+        <div id="tag" class="candy num">#1</div>
+        <div id="prog" class="num">1 of 1</div>
+        <div id="pic"><img class="amb" id="amb" alt=""><img class="main" id="img" alt=""></div>
+        <div id="cap"><div class="t" id="capT"></div><div class="a" id="capA"></div></div>
+        <div id="stamp"><small>JUDGE'S SCORE</small><span id="stampV" class="num">10</span></div>
+        <button class="nav candy" id="prev" title="Previous" aria-label="Previous drawing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4 7 12l8 8"/></svg></button>
+        <button class="nav candy" id="next" title="Next" aria-label="Next drawing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 4 8 8-8 8"/></svg></button>
+      </div>
+      <div id="judge" class="glass snowy" style="--cap-in:18px">
+        <div class="ttl">Judge's<br>score</div>
+        <div id="big" class="num">–</div>
+        <div id="stars"></div>
+      </div>
+    </section>
+
+    <section id="sEnd" class="scr" aria-label="Viewers' vote">
+      <div id="endbox" class="paper snowy">
+        <div class="tro"><div class="rays" aria-hidden="true"></div><img src="landing_assets/trophy.png" alt=""></div>
+        <h2>Chat's Turn to Vote!</h2>
+        <p>Last chance to rate your favorite drawings!<br>Type in chat: <b id="endCmd">!vote number score</b></p>
+        <div class="cnt num" id="endCnt">0 votes</div>
+        <button class="btn candy" id="toRes">Next: the gift</button>
+        <button class="btn ghost" id="backJ">Back to the drawings</button>
+      </div>
+    </section>
+
+    <section id="sGift" class="scr" aria-label="Gift challenge">
+      <div id="giftbox" class="paper snowy">
+        <h2 id="gTitle">Open the gift!</h2>
+        <div class="sub" id="gSub"></div>
+        <div id="gbar"><i></i><div class="n"><img src="landing_assets/smorc.webp" alt=""><span id="gN" class="num">0 / 500</span></div></div>
+        <div id="gstage">
+          <div id="gtop"></div>
+          <div id="rays" class="rays" aria-hidden="true"></div>
+          <div id="gift"><img class="body" src="landing_assets/gift_body.webp" alt=""><img class="lid" src="landing_assets/gift_lid.webp" alt=""></div>
+          <div id="promo"><div class="k">PROMO CODE</div><div class="code" id="pCode"></div><div class="w">redeem it at starpets.gg</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sRes" class="scr" aria-label="Results">
+      <div class="col l paper snowy"><h2>My Favorites <small>· top 20</small></h2><div id="listJ"></div></div>
+      <div class="col r paper snowy"><h2>Chat's Favorites <small>· top 5</small></h2><div id="minNote"></div><div id="listV"></div></div>
+      <img class="trophy" src="landing_assets/trophy.png" alt="">
+      <button class="btn ghost back" id="backE">Back</button>
+    </section>
+  </main>
+
+  <aside id="chat" class="glass snowy" aria-label="Twitch chat">
+    <div class="hd"><h2>Live Chat</h2><div id="cstat"><i></i><span id="ctxt">Connecting…</span></div></div>
+    <div id="how" class="candy">
+      <div class="l1" id="howL1">Rate a drawing from 1 to 10:</div>
+      <div class="cmd" id="howCmd">!vote 1 10</div>
+      <div class="l2" id="howL2">drawing number, then your score · first vote counts</div>
+    </div>
+    <div id="vstat"><img src="landing_assets/star_on.png" alt=""><span>Chat:</span><span class="v num" id="vAvg">–</span><span id="vCnt">no votes yet</span></div>
+    <div id="feed"><div id="feedIn"></div></div>
+  </aside>
+
+  <button id="gear" title="Open the host remote (P key)">Remote</button>
+</div>
+
+<script src="drawings/drawings.js"></script>
+<script src="app/remote.js"></script>
+<script src="app/contest.js"></script>
+</body>
+</html>

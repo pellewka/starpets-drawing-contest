@@ -1,0 +1,8 @@
+.DS_Store
+__pycache__/
+*.pyc
+
+# Imported contest drawings: children's artwork and Discord names stay local
+drawings/*
+!drawings/drawings.js
+drawings.tmp/
