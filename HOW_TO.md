@@ -42,7 +42,17 @@ Running either command again replaces the old drawings. If a download fails half
 
 ## 2. Going live
 
-1. Open `index.html` in Chrome and press F11 for fullscreen. In OBS, add a **Window Capture** of that Chrome window.
+1. Open `index.html` in Chrome and go fullscreen (F11 on Windows, Cmd+Ctrl+F on Mac).
+   Then capture that Chrome window ("StarPets · Holiday Drawing Contest") in your streaming app:
+   - **OBS Studio:** Sources → **+** → **Window Capture** → pick the Chrome window.
+   - **Streamlabs Desktop:** Sources → **+** → **Window Capture** → **Add Source** → pick the Chrome window under **Window** → **Done**.
+
+   In both, right-click the source → **Transform → Fit to screen**.
+   - **Black capture on Windows?** Set **Capture Method → Windows 10 (1903 and up)** in the source settings, or turn off **Use graphics acceleration when available** in Chrome (Settings → System) and restart Chrome.
+   - **Don't minimize Chrome.** Covering it with other windows is fine.
+   - **On a Mac**, allow Screen Recording for OBS / Streamlabs when asked.
+   - **Sound:** the overlay's sound effects reach the stream through Desktop Audio.
+   - **Browser Source** (OBS or Streamlabs) also works: tick **Local file**, choose `index.html`, size 1920 × 1080, and control it with right-click → **Interact**. The catch is that the host remote (P) can't open there, so Window Capture is the better choice.
 2. Press **P** to open the host remote in its own window (allow pop-ups if Chrome asks). Keep it off-stream.
 3. In the remote, **set the real promo code** and how many SMOrcs open the gift.
 4. Rehearse with **Fake chat** if you like. Its votes, and any gift progress it made, are wiped as soon as you untick it.

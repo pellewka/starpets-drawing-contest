@@ -11,7 +11,7 @@ A 1920×1080 browser overlay for running a drawing-contest stream on Twitch (def
 
 1. Import the drawings:
    `python3 import_drawings.py discord <channel id>`, or `python3 import_drawings.py folder <path>`.
-2. Open `index.html` in Chrome, press F11, and add a **Window Capture** of that window in OBS.
+2. Open `index.html` in Chrome, go fullscreen (F11), and add a **Window Capture** of that window in OBS or Streamlabs Desktop.
 3. Press **P** for the remote and set the real promo code.
 
 Full steps: [HOW_TO.md](HOW_TO.md), or the illustrated [host guide (PDF)](StarPets_Contest_Host_Guide.pdf).
